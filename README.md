@@ -1,11 +1,14 @@
-# Zimeiti | AI 自媒体运营系统
+# Zimeiti | AI 自媒体运营系统 v0.1
 
-目标：将选题、研究、原创脚本、视频生产、发布和指标反馈连接为低成本可审计流程。
+Python 3.11+、SQLite、FFmpeg。本项目是原创内容自动化引擎，默认不向社交平台发送任何内容。
 
-首版采用 Python + SQLite + FFmpeg。默认只生成本地待审素材，不自动发布；真实发布需要官方授权、已验证的发布适配器和显式开启。禁止刷量、骚扰、搬运、规避平台验证。生成式内容按平台规则标识。
+## Quick start
+    python zimeiti.py demo
+    python zimeiti.py status
+    python -m unittest discover -s tests -v
 
-代码公开仓库中不得写入账号、密钥、用户资料或未授权素材。
+真实采集：复制 config.example.json 为 config.json，配置关键词、模型和环境变量，执行 python zimeiti.py run。成品保存在 data/jobs/，审批后方可调用经实测的授权发布适配器。详见 docs/RUNBOOK.md。
 
-参考：[抖音CLI使用说明](https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/microapp/86028a46-aa98-44d8-96eb-7b6add11cbe9.html)、[MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)、[Postiz](https://github.com/gitroomhq/postiz-app)。
+不使用浏览器绕过平台频控或身份验证，不刷量、不批量营销、不搬运。仅采集授权公开信息和自身账号数据；遵循 AI 内容标识、版权、平台规则。公开仓库不含账号凭据、私人素材、运行记录。
 
-具体运行方式见后续代码和 docs/RUNBOOK.md。
+参考： [抖音 CLI 官方说明](https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/microapp/86028a46-aa98-44d8-96eb-7b6add11cbe9.html)、[MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)、[Postiz](https://github.com/gitroomhq/postiz-app)。独立实现，未复制第三方项目代码。

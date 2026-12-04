@@ -1,0 +1,16 @@
+{
+  "github_query": "topic:llm stars:>100",
+  "rss_urls": [],
+  "x_query": "",
+  "limit": 5,
+  "max_jobs_per_run": 1,
+  "model": "",
+  "base_url": "",
+  "font": "",
+  "tts_command": [],
+  "publisher_command": [],
+  "metrics_command": [],
+  "daily_publish_limit": 1,
+  "live_publish": false,
+  "drive_remote": ""
+}
