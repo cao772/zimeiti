@@ -25,3 +25,6 @@ Notion 作为控制台，运行期自动同步待开发；当前通过项目台�
 
 ## 上线条件
 官方 CLI 安装、账号登录、授权范围核对、配置明确的发布/指标 bridge、单条测试作品审核结果核对、撤权和停止机制测试、中文 TTS 与分镜效果验收、真实素材与引用核验。发布结果未知的任务人工核对，不重放；generating/failed 的任务尚无自动恢复，需运维检查后处理。所有账号、选题及收益策略以实际运营要求为准。
+
+## 周期运行（v0.1.1）
+python autopilot.py --demo 是隔离的无网络演示；真实周期 python autopilot.py 自动生成候选并处理已批准任务、采集指标、归档。配置 auto_publish_approved=true 才消费已批准队列；仍需 live_publish 和授权 bridge。Linux/macOS 通过 flock 防止周期重叠；cron 示例：0 9,18 * * * cd /path/to/zimeiti && /path/to/python autopilot.py。日限额仍由 UTC 日计算。真实反馈只用每个已发布作品的最后一条观测，播放量至少100且有完播率，至少3个作品才对同来源增加小幅权重；不是因果或收益预测。Notion 同步仅在配置明确的现有段落块 ID 与 NOTION_TOKEN 后启用，替换指定段落为本轮摘要，不能写整个页面。Drive 仍需授权。错误记录在 data/cycle.json，周期退出非零。内容批准与事实核验仍由人工负责，待真实上线验收后再扩展低风险自动审核。

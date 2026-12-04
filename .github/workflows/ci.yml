@@ -15,3 +15,14 @@ jobs:
       - run: python zimeiti.py demo
       - run: python zimeiti.py status
       - run: ffprobe -v error -show_entries stream=width,height,codec_name -of json data/jobs/*/video.mp4
+      - run: python autopilot.py --demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zimeiti-demo
+          path: |
+            data/jobs/*/video.mp4
+            data/jobs/*/cover.jpg
+            data/jobs/*/draft.json
+            data/jobs/*/source.json
+            data/cycle.json
+          retention-days: 14

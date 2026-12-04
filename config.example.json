@@ -12,5 +12,7 @@
   "metrics_command": [],
   "daily_publish_limit": 1,
   "live_publish": false,
-  "drive_remote": ""
+  "drive_remote": "",
+  "auto_publish_approved": false,
+  "notion_status_block_id": ""
 }
